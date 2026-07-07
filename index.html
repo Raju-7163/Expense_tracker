@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<head>
+    <title>expense tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <i class="fa-solid fa-wallet"></i>
+            <h2>Expense Tracker</h2>
+        </div>
+
+        <ul class="menu">
+
+            <li class="active">
+                <i class="fa-solid fa-house"></i>
+                Dashboard
+            </li>
+
+            <li>
+                <i class="fa-solid fa-money-bill-transfer"></i>
+                Transactions
+            </li>
+
+            <li>
+                <i class="fa-solid fa-layer-group"></i>
+                Categories
+            </li>
+
+            <li>
+                <i class="fa-solid fa-chart-pie"></i>
+                Reports
+            </li>
+
+            <li>
+                <i class="fa-solid fa-gear"></i>
+                Settings
+            </li>
+
+        </ul>
+
+    </aside>
+
+
+    <!-- Main -->
+
+    <main class="main">
+
+        <header class="topbar">
+
+            <h1>Dashboard</h1>
+
+            <div class="top-icons">
+
+                <i class="fa-solid fa-bell"></i>
+
+                <div class="profile">
+                    user
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- Summary Cards -->
+
+<section class="cards">
+
+    <div class="card income">
+
+        <div class="card-icon">
+            <i class="fa-solid fa-arrow-trend-up"></i>
+        </div>
+
+        <div class="card-info">
+            <h4>Total Income</h4>
+            <h2 id="income">₹0</h2>
+        </div>
+
+    </div>
+
+
+    <div class="card expense">
+
+        <div class="card-icon">
+            <i class="fa-solid fa-arrow-trend-down"></i>
+        </div>
+
+        <div class="card-info">
+            <h4>Total Expense</h4>
+            <h2 id="expense">₹0</h2>
+        </div>
+
+    </div>
+
+
+    <div class="card balance">
+
+        <div class="card-icon">
+            <i class="fa-solid fa-wallet"></i>
+        </div>
+
+        <div class="card-info">
+            <h4>Balance</h4>
+            <h2 id="balance">₹0</h2>
+        </div>
+
+    </div>
+
+
+    <div class="card total">
+
+        <div class="card-icon">
+            <i class="fa-solid fa-receipt"></i>
+        </div>
+
+        <div class="card-info">
+            <h4>Transactions</h4>
+            <h2 id="transactions">0</h2>
+        </div>
+
+    </div>
+
+</section>
+<section class="budget-section">
+
+    <div class="budget-card">
+
+        <h2>Monthly Budget</h2>
+
+        <h1 id="budgetAmount">₹0</h1>
+
+        <div class="progress">
+
+            <div class="progress-bar" id="progressBar"></div>
+
+        </div>
+
+        <p>
+            Remaining :
+            <span id="remainingBudget">₹0</span>
+        </p>
+
+        <button id="setBudgetBtn">
+            Set Budget
+        </button>
+
+    </div>
+
+</section>
+
+        <!-- ================= DASHBOARD GRID ================= -->
+
+<section class="dashboard-grid">
+
+    <!-- Left Side -->
+    <div class="left-panel">
+
+        <!-- Expense Chart -->
+        <div class="box chart-box">
+
+            <div class="box-header">
+                <h2>Expense Overview</h2>
+            </div>
+
+            <div class="chart-container">
+
+                <canvas id="expenseChart"></canvas>
+
+            </div> 
+
+        </div>
+
+
+        <!-- Transaction History -->
+
+        <div class="box">
+
+            <div class="box-header">
+
+                <h2>Recent Transactions</h2>
+
+                <button class="view-btn">
+                    View All
+                </button>
+
+            </div>
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>Date</th>
+                        <th>Title</th>
+                        <th>Category</th>
+                        <th>Type</th>
+                        <th>Amount</th>
+                        <th>Action</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="transaction-list">
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- Right Side -->
+
+    <div class="right-panel">
+
+        <!-- Add Transaction -->
+
+        <div class="box">
+
+            <h2>Add Transaction</h2>
+
+            <form id="transaction-form">
+
+                <input
+                    type="text"
+                    id="title"
+                    placeholder="Transaction Title"
+                    required>
+
+                <input
+                    type="number"
+                    id="amount"
+                    placeholder="Amount"
+                    required>
+
+                <input
+                    type="date"
+                    id="date"
+                    required>
+
+                <select id="category">
+
+                    <option value="">Select Category</option>
+
+                    <option>Food</option>
+                    <option>Travel</option>
+                    <option>Shopping</option>
+                    <option>Salary</option>
+                    <option>Bills</option>
+                    <option>Entertainment</option>
+                    <option>Health</option>
+                    <option>Other</option>
+
+                </select>
+
+                <select id="type">
+
+                    <option value="">Transaction Type</option>
+
+                    <option value="income">
+                        Income
+                    </option>
+
+                    <option value="expense">
+                        Expense
+                    </option>
+
+                </select>
+
+                <textarea
+                    id="note"
+                    placeholder="Description"
+                    rows="4">
+                </textarea>
+
+                <button type="submit" class="add-btn">
+
+                    <i class="fa-solid fa-plus"></i>
+
+                    Add Transaction
+
+                </button>
+
+            </form>
+
+        </div>
+
+
+
+        <!-- Filter -->
+
+        <div class="box">
+
+            <h2>Filter Transactions</h2>
+
+            <input
+                type="text"
+                id="search"
+                placeholder="Search Transaction">
+
+            <select id="filter-category">
+
+                <option>All Categories</option>
+
+                <option>Food</option>
+
+                <option>Travel</option>
+
+                <option>Shopping</option>
+
+                <option>Bills</option>
+
+            </select>
+
+            <select id="filter-type">
+
+                <option>All Types</option>
+
+                <option>Income</option>
+
+                <option>Expense</option>
+
+            </select>
+
+            <select id="filter-date">
+
+                <option>This Month</option>
+
+                <option>Last Month</option>
+
+                <option>This Year</option>
+
+            </select>
+
+            <button class="clear-btn">
+
+                Clear Filters
+
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+    </main>
+
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="script.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

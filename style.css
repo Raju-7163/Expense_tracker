@@ -1,0 +1,639 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins,sans-serif;
+}
+
+body{
+background:#f5f7fb;
+}
+
+.container{
+display:flex;
+min-height:100vh;
+}
+
+/* Sidebar */
+
+.sidebar{
+width:250px;
+background:#14213d;
+color:white;
+padding:30px 20px;
+}
+
+.logo{
+display:flex;
+align-items:center;
+gap:12px;
+margin-bottom:45px;
+}
+
+.logo i{
+font-size:30px;
+color:#4cc9f0;
+}
+
+.logo h2{
+font-size:24px;
+}
+
+.menu{
+list-style:none;
+}
+
+.menu li{
+padding:15px;
+margin-bottom:12px;
+border-radius:10px;
+cursor:pointer;
+transition:.3s;
+font-size:17px;
+}
+
+.menu li i{
+margin-right:12px;
+}
+
+.menu li:hover,
+.menu .active{
+background:#2196f3;
+}
+
+/* Main */
+
+.main{
+flex:1;
+padding:30px;
+}
+
+/* Header */
+
+.topbar{
+background:white;
+padding:20px 30px;
+border-radius:15px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+box-shadow:0 10px 20px rgba(0,0,0,.08);
+}
+
+.topbar h1{
+font-size:32px;
+color:#1f2937;
+}
+
+.top-icons{
+display:flex;
+align-items:center;
+gap:20px;
+}
+
+.top-icons i{
+font-size:22px;
+cursor:pointer;
+}
+
+.profile{
+width:45px;
+height:45px;
+border-radius:50%;
+background:#2196f3;
+display:flex;
+justify-content:center;
+align-items:center;
+color:white;
+font-weight:bold;
+}
+/* =======================
+   SUMMARY CARDS
+========================== */
+
+.cards{
+    margin-top:30px;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:25px;
+}
+
+.card{
+
+    background:white;
+
+    border-radius:18px;
+
+    padding:25px;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:20px;
+
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+
+    transition:.3s;
+}
+
+.card:hover{
+
+    transform:translateY(-8px);
+
+}
+
+.card-icon{
+
+    width:65px;
+
+    height:65px;
+
+    border-radius:50%;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    color:white;
+
+    font-size:24px;
+}
+
+.income .card-icon{
+
+    background:#16a34a;
+
+}
+
+.expense .card-icon{
+
+    background:#ef4444;
+
+}
+
+.balance .card-icon{
+
+    background:#2563eb;
+
+}
+
+.total .card-icon{
+
+    background:#f59e0b;
+
+}
+
+.card-info h4{
+
+    color:#666;
+
+    font-weight:500;
+
+    margin-bottom:8px;
+
+}
+
+.card-info h2{
+
+    font-size:30px;
+
+    color:#111827;
+
+}
+
+/* Responsive */
+
+@media(max-width:1200px){
+
+.cards{
+
+grid-template-columns:repeat(2,1fr);
+
+}
+
+}
+
+@media(max-width:700px){
+
+.cards{
+
+grid-template-columns:1fr;
+
+}
+
+}
+/* ===========================
+   DASHBOARD GRID
+=========================== */
+
+.dashboard-grid{
+
+    margin-top:30px;
+
+    display:grid;
+
+    grid-template-columns:2fr 1fr;
+
+    gap:25px;
+
+}
+
+/* Boxes */
+
+.box{
+
+    background:white;
+
+    padding:25px;
+
+    border-radius:18px;
+
+    box-shadow:0 10px 20px rgba(0,0,0,.08);
+
+    margin-bottom:25px;
+
+}
+
+/* Header */
+
+.box-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:20px;
+
+}
+
+/* Chart */
+
+.chart-placeholder{
+
+    height:320px;
+
+    border:2px dashed #d1d5db;
+
+    border-radius:15px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    color:#9ca3af;
+
+}
+
+.chart-placeholder i{
+
+    font-size:80px;
+
+    margin-bottom:20px;
+
+    color:#3b82f6;
+
+}
+
+/* Table */
+
+table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+}
+
+th{
+
+    background:#2563eb;
+
+    color:white;
+
+    padding:14px;
+
+}
+
+td{
+
+    padding:15px;
+
+    text-align:center;
+
+    border-bottom:1px solid #eee;
+
+}
+
+tr:hover{
+
+    background:#f9fafb;
+
+}
+
+/* Form */
+
+form{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:15px;
+
+}
+
+input,
+select,
+textarea{
+
+    padding:14px;
+
+    border:1px solid #ddd;
+
+    border-radius:10px;
+
+    outline:none;
+
+    font-size:15px;
+    margin-bottom: 10px;
+    margin-left: 5px;
+
+}
+
+textarea{
+
+    resize:none;
+
+}
+
+/* Buttons */
+
+.add-btn,
+.clear-btn,
+.view-btn{
+
+    padding:14px;
+
+    border:none;
+
+    border-radius:10px;
+
+    cursor:pointer;
+
+    font-size:15px;
+
+    transition:.3s;
+
+}
+
+.add-btn{
+
+    background:#2563eb;
+
+    color:white;
+
+}
+
+.add-btn:hover{
+
+    background:#1d4ed8;
+
+}
+
+.clear-btn{
+
+    background:#ef4444;
+
+    color:white;
+
+    margin-top:15px;
+
+}
+
+.clear-btn:hover{
+
+    background:#dc2626;
+
+}
+
+.view-btn{
+
+    background:#e5e7eb;
+
+}
+
+.view-btn:hover{
+
+    background:#d1d5db;
+
+}
+
+/* Responsive */
+
+@media(max-width:1100px){
+
+.dashboard-grid{
+
+grid-template-columns:1fr;
+
+}
+
+}
+
+.badge{
+    padding:6px 12px;
+    border-radius:20px;
+    color:white;
+    font-size:12px;
+    font-weight:600;
+}
+
+.badge.income{
+    background:#16a34a;
+}
+
+.badge.expense{
+    background:#ef4444;
+}
+
+.edit-btn{
+    background:#3b82f6;
+    color:white;
+    border:none;
+    padding:8px 10px;
+    border-radius:6px;
+    cursor:pointer;
+    margin-right:5px;
+}
+
+.delete-btn{
+    background:#ef4444;
+    color:white;
+    border:none;
+    padding:8px 10px;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+.edit-btn:hover{
+    background:#2563eb;
+}
+
+.delete-btn:hover{
+    background:#dc2626;
+}
+/* ======================
+   CHART
+====================== */
+
+.chart-container{
+
+    width:100%;
+
+    height:350px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+#expenseChart{
+
+    width:100% !important;
+
+    height:100% !important;
+
+}
+/* ===========================
+      Budget Card
+=========================== */
+
+.budget-section{
+
+margin-top:25px;
+
+}
+
+.budget-card{
+
+background:white;
+
+padding:25px;
+
+border-radius:15px;
+
+box-shadow:0 10px 20px rgba(0,0,0,.08);
+
+}
+
+.budget-card h2{
+
+margin-bottom:15px;
+
+}
+
+.progress{
+
+width:100%;
+
+height:18px;
+
+background:#ddd;
+
+border-radius:20px;
+
+margin:20px 0;
+
+overflow:hidden;
+
+}
+
+.progress-bar{
+
+width:0%;
+
+height:100%;
+
+background:#22c55e;
+
+transition:.5s;
+
+}
+
+#setBudgetBtn{
+
+margin-top:15px;
+
+background:#2563eb;
+
+color:white;
+
+padding:12px 20px;
+
+border:none;
+
+border-radius:10px;
+
+cursor:pointer;
+
+}
+
+#setBudgetBtn:hover{
+
+background:#1d4ed8;
+
+}
+@media (max-width: 768px) {
+
+    .container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        height: auto;
+    }
+
+    .main {
+        margin-left: 0;
+        padding: 15px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+    .topbar {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .top-icons {
+        width: 100%;
+        justify-content: space-between;
+    }
+}
